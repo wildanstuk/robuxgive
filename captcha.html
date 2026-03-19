@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topup Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#d8dad4;
+      --panel:#f6f6f6;
+      --text:#333;
+      --muted:#9a9a9a;
+      --purple:#7b10ff;
+      --purple2:#a11fff;
+      --shadow:0 18px 34px rgba(0,0,0,.14), 0 4px 12px rgba(0,0,0,.08);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:'Montserrat',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow:hidden;
+    }
+
+    .bg{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.7;
+    }
+
+    .bg svg{
+      width:100%;
+      height:100%;
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:32px 16px;
+      position:relative;
+    }
+
+    .panel{
+      width:460px;
+      max-width:calc(100vw - 32px);
+      min-height:620px;
+      background:linear-gradient(180deg,#f8f8f8 0%, #f2f2f2 100%);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      position:relative;
+      padding:96px 34px 40px;
+      text-align:center;
+    }
+
+    .brand-tab{
+      position:absolute;
+      top:-34px;
+      left:50%;
+      transform:translateX(-50%);
+      width:300px;
+      max-width:80%;
+      height:72px;
+      border-radius:16px;
+      background:#f7f7f7;
+      border:3px solid var(--purple);
+      box-shadow:0 8px 14px rgba(0,0,0,.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      font-weight:900;
+      letter-spacing:1px;
+      color:#000;
+    }
+
+    h1{
+      margin:0 0 18px;
+      font-size:22px;
+      font-weight:800;
+    }
+
+    .desc{
+      margin:0 auto 28px;
+      max-width:360px;
+      font-size:15px;
+      line-height:1.6;
+      color:var(--muted);
+      font-weight:500;
+    }
+
+    .desc .name,
+    .desc .amount{
+      color:var(--purple);
+      font-weight:800;
+    }
+
+    .card{
+      width:178px;
+      height:154px;
+      margin:0 auto 18px;
+      border-radius:16px;
+      background:#efefef;
+      border:2px solid #d4d4d4;
+      box-shadow:0 6px 14px rgba(0,0,0,.12);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .coin{
+      width:62px;
+      height:62px;
+      border:5px solid #444;
+      border-radius:50%;
+      position:relative;
+      margin-bottom:10px;
+    }
+
+    .coin::after{
+      content:"";
+      position:absolute;
+      inset:12px;
+      border:4px solid #444;
+      border-radius:5px;
+      transform:rotate(45deg);
+    }
+
+    .amount-big{
+      font-size:28px;
+      font-weight:900;
+      line-height:1;
+      color:#333;
+    }
+
+    .amount-label{
+      margin-top:4px;
+      font-size:14px;
+      color:#555;
+      font-weight:500;
+    }
+
+    .dots{
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      margin:18px 0 10px;
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--purple);
+    }
+
+    .dot.small{
+      width:4px;
+      height:4px;
+      margin-top:3px;
+    }
+
+    .status{
+      font-size:18px;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      color:var(--purple);
+      font-weight:800;
+      margin-bottom:28px;
+    }
+
+    .captcha-btn{
+      width:100%;
+      max-width:265px;
+      height:70px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(180deg,var(--purple2) 0%, var(--purple) 100%);
+      color:#fff;
+      font-family:inherit;
+      font-size:24px;
+      font-weight:900;
+      text-transform:uppercase;
+      box-shadow:0 12px 24px rgba(123,16,255,.3);
+      cursor:pointer;
+      transition:.15s ease;
+    }
+
+    .captcha-btn:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.03);
+    }
+
+    .captcha-btn:disabled{
+      opacity:.86;
+      cursor:wait;
+    }
+
+    @media (max-width:560px){
+      .panel{
+        min-height:auto;
+        padding:88px 20px 30px;
+      }
+
+      .brand-tab{
+        height:66px;
+        font-size:24px;
+      }
+
+      .desc{
+        font-size:14px;
+      }
+
+      .captcha-btn{
+        max-width:100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg">
+    <svg viewBox="0 0 1365 768" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="#bcbcbc" stroke-width="1.1" fill="none" opacity="0.9">
+        <path d="M66 137 L91 137" />
+        <path d="M221 162 L270 170 L321 119 L321 239 L270 170" />
+        <path d="M56 302 L109 259 L118 318 L108 384 L56 302" />
+        <path d="M104 473 L109 384" />
+        <path d="M314 694 L387 680 L397 617 L353 693" />
+        <path d="M894 137 L932 122 L934 228 L870 142" />
+        <path d="M1181 466 L1258 493 L1318 472" />
+        <path d="M867 688 L887 696 L879 648 L840 686 Z" />
+      </g>
+      <g fill="#8b22ff">
+        <circle cx="66" cy="137" r="2"/>
+        <circle cx="270" cy="170" r="3"/>
+        <circle cx="321" cy="119" r="2"/>
+        <circle cx="109" cy="259" r="2.4"/>
+        <circle cx="373" cy="353" r="2"/>
+        <circle cx="870" cy="142" r="2"/>
+        <circle cx="934" cy="228" r="3"/>
+        <circle cx="971" cy="539" r="3"/>
+        <circle cx="1251" cy="295" r="3"/>
+        <circle cx="1318" cy="472" r="2.5"/>
+        <circle cx="850" cy="648" r="2.5"/>
+        <circle cx="887" cy="696" r="2.6"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <main class="panel">
+      <div class="brand-tab">ROBLOX</div>
+
+      <h1>Captcha</h1>
+
+      <p class="desc">
+        Hello <span class="name" id="userName">Player</span>! Your
+        <span class="amount" id="coinAmount">1000</span> Coins are ready.
+        However, to continue this demo, please click the button below to simulate a captcha step.
+      </p>
+
+      <div class="card">
+        <div class="coin"></div>
+        <div class="amount-big" id="cardAmount">1000</div>
+        <div class="amount-label">Coins</div>
+      </div>
+
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot small"></span>
+      </div>
+
+      <div class="status">Waiting</div>
+
+      <button class="captcha-btn" id="captchaBtn" type="button">Captcha</button>
+    </main>
+  </div>
+
+  <script>
+
+  const username = localStorage.getItem('demoUsername');
+  const amount = localStorage.getItem('selectedAmount');
+
+  console.log(username);
+  console.log(amount);
+
+    const captchaBtn = document.getElementById('captchaBtn');
+    const userNameEl = document.getElementById('userName');
+    const coinAmountEl = document.getElementById('coinAmount');
+    const cardAmountEl = document.getElementById('cardAmount');
+
+    const savedUsername = localStorage.getItem('demoUsername') || 'Player';
+    const savedAmount = localStorage.getItem('selectedAmount') || '1000';
+
+    userNameEl.textContent = savedUsername;
+    coinAmountEl.textContent = savedAmount;
+    cardAmountEl.textContent = savedAmount;
+
+    captchaBtn.addEventListener('click', () => {
+      captchaBtn.disabled = true;
+      captchaBtn.textContent = 'Loading...';
+
+      setTimeout(() => {
+      window.location.href = 'https://www.instagram.com/revanakayvanor?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
